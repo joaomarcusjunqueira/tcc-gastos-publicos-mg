@@ -1,5 +1,8 @@
 # Alocação de recursos públicos nos municípios mineiros: uma análise por função de governo
 
+> **Atualização de dezembro de 2026 / December 2026 update:** a versão reutilizável e testada do processamento FINBRA/IBGE e da análise de Ward está disponível em [reproducibility/](reproducibility/README.md), com documentação em inglês, dependências, testes sintéticos e licença MIT. O código não inclui o texto integral do TCC, o painel privado nem resultados inéditos.
+
+
 ![Status](https://img.shields.io/badge/status-em%20andamento-D97706)
 ![Python](https://img.shields.io/badge/Python-pandas%20·%20SciPy%20·%20scikit--learn-3776AB)
 ![Método](https://img.shields.io/badge/clusters-Ward%20%2B%20K--means-6A3FB5)
