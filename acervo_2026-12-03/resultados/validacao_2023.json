@@ -1,0 +1,32 @@
+{
+  "referencia": [
+    666,
+    185,
+    0.11,
+    57.601,
+    3.093,
+    12.66
+  ],
+  "obtido": [
+    666,
+    185,
+    0.1097556952598256,
+    57.59898569555447,
+    3.0925619687814807,
+    12.659014588916833
+  ],
+  "ordem": [
+    "A",
+    "B",
+    "silhueta",
+    "CH",
+    "DB",
+    "salto"
+  ],
+  "compatibilidade_indicadores_e_referencia_disponivel": false,
+  "ARI_2024": null,
+  "populacoes_iguais_2024": null,
+  "diferenca_maxima_total_pc_2024": null,
+  "corte": 46.693731897604444,
+  "nota": "Compatibilidade numérica não prova identidade da hierarquia histórica."
+}

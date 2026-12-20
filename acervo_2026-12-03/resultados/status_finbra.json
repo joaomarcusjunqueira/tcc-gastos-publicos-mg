@@ -1,0 +1,14 @@
+{
+  "2024": {
+    "municipios_validos": 846,
+    "indicadores_compativeis": true
+  },
+  "2023": {
+    "municipios_validos": 851,
+    "indicadores_compativeis": false
+  },
+  "2025": {
+    "municipios_validos": 849,
+    "indicadores_compativeis": false
+  }
+}

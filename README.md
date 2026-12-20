@@ -1,106 +1,90 @@
 # Alocação de recursos públicos nos municípios mineiros: uma análise por função de governo
 
-> **Atualização de dezembro de 2026 / December 2026 update:** a versão reutilizável e testada do processamento FINBRA/IBGE e da análise de Ward está disponível em [reproducibility/](reproducibility/README.md), com documentação em inglês, dependências, testes sintéticos e licença MIT. O código não inclui o texto integral do TCC, o painel privado nem resultados inéditos.
+Pesquisa de Trabalho de Conclusão de Curso (TCC), Administração Pública — Universidade Federal de Lavras (UFLA), vinculada ao Centro de Inteligência em Governos (CIGOV). A análise examina a composição da despesa municipal em Minas Gerais nos exercícios de 2023, 2024 e 2025.
 
+**Autor:** João Marcus Junqueira. [GitHub](https://github.com/joaomarcusjunqueira) | [LinkedIn](https://www.linkedin.com/in/joaomarcusjunqueira)
 
-![Status](https://img.shields.io/badge/status-em%20andamento-D97706)
-![Python](https://img.shields.io/badge/Python-pandas%20·%20SciPy%20·%20scikit--learn-3776AB)
-![Método](https://img.shields.io/badge/clusters-Ward%20%2B%20K--means-6A3FB5)
-![Dados](https://img.shields.io/badge/dados-FINBRA%2FSiconfi%20·%20IBGE-0C7C46)
+**Atualização de dezembro de 2026:** o acervo empírico reconstruído em 03/12/2026 está disponível integralmente quanto às bases, scripts de análise, resultados e validações científicas disponibilizáveis. O manuscrito do TCC, os comentários editoriais e o painel privado não integram este repositório.
 
-Trabalho de Conclusão de Curso (Administração Pública — Universidade Federal de Lavras/UFLA): pesquisa **descritiva e quantitativa** sobre como os **853 municípios de Minas Gerais** distribuem seus recursos entre as **funções de governo**, nos exercícios de **2023, 2024 e 2025** (analisados separadamente), com identificação de **perfis de alocação** por análise de agrupamentos (clusters).
+## Acesso direto
 
-**Autor:** João Marcus Junqueira · [GitHub](https://github.com/joaomarcusjunqueira) · [LinkedIn](https://www.linkedin.com/in/joaomarcusjunqueira) · [Portfólio](https://joaomarcusjunqueira.github.io) · joaomarcus2012@gmail.com
+- [Acervo de reprodutibilidade — bases, resultados e documentação](acervo_2026-12-03/README.md)
+- [Resultados por exercício e mapas](acervo_2026-12-03/resultados/)
+- [Validação científica e análises de sensibilidade](acervo_2026-12-03/validacao_cientifica/)
+- [Scripts da reconstrução de dezembro](acervo_2026-12-03/scripts/)
+- [Ferramenta reutilizável em Python e documentação em inglês](reproducibility/README.md)
 
----
+## Objetivos e dados
 
-## Pergunta e objetivos
+Avaliar a caracterização dos gastos públicos conforme sua finalidade e identificar perfis de alocação de recursos municipais pela classificação funcional da despesa.
 
-**Pergunta de partida:** como se caracterizam os gastos públicos conforme sua finalidade nos municípios mineiros?
+- **Universo:** 853 municípios de Minas Gerais em cada exercício.
+- **Fonte fiscal:** FINBRA/Siconfi, DCA Anexo I-E, despesas por função e subfunção.
+- **Estágio da despesa:** liquidada, com total exceto intraorçamentárias.
+- **Denominador:** IBGE — população do Censo 2022 ajustada à malha de 2023 e relações/estimativas oficiais de 2024 e 2025, conforme as edições especificadas no acervo.
+- **Unidade:** R$ nominais por habitante, sem correção pela inflação. Comparações temporais não devem ser interpretadas como crescimento real.
+- **Malha:** IBGE 2024, comum aos mapas dos três exercícios.
 
-**Objetivo geral:** avaliar a caracterização dos gastos públicos conforme sua finalidade nos municípios mineiros.
+A extração reconstruída em dezembro de 2026 é distinta da extração histórica de 05/09/2026. Os quantitativos e diagnósticos abaixo se referem à reconstrução preservada, não a uma identidade presumida com a extração anterior.
 
-**Objetivos específicos:** (a) descrever a caracterização dos gastos públicos conforme sua finalidade; (b) avaliar o agrupamento dos municípios mineiros por meio da classificação funcional do gasto público.
+## Metodologia atualizada
 
-A fundamentação teórica articula federalismo fiscal (Oates), teoria dos bens públicos (Samuelson) e a função alocativa do orçamento (Musgrave & Musgrave): a composição do gasto — e não apenas seu volume — expressa as prioridades efetivas da ação estatal no nível local.
+1. Tratamento das declarações fiscais, conciliação dos totais funcionais e aplicação do protocolo de exclusões por município-ano. Uma declaração ausente não é imputada como zero. Dentro de declarações reconciliadas, ausência operacional de funções recebe zero, exceto Legislativa quando não informada.
+2. Cálculo de despesa liquidada nominal por habitante, estatísticas descritivas e comparação por porte populacional.
+3. Agrupamento hierárquico por Ward, separadamente por exercício, usando 26 funções, após excluir Legislativa e Relações Exteriores. Transformação `log1p`, padronização por escores z e distância euclidiana. Corte principal em dois grupos.
+4. Validação: silhueta, Calinski–Harabasz, Davies–Bouldin, saltos de fusão, candidatos k=2 a 8, 100 subamostras de 80% por exercício, sensibilidade a função adicional, reinclusões e comparação com K-means inicializado nos centroides de Ward. K-means é cenário de sensibilidade, não o agrupamento principal.
+5. Análises subfuncionais, perfis por porte, comparabilidade longitudinal e mapas.
 
-## Dados
+## Resultados da reconstrução (03/12/2026)
 
-| Fonte | Uso |
-|---|---|
-| **FINBRA / Siconfi** (Tesouro Nacional) — tabela *Despesas por Função* (Anexo I-E da DCA) | Despesa **liquidada** por função e subfunção e **população municipal**, para os 853 municípios de MG, exercícios de 2023, 2024 e 2025 |
-| **IBGE — malha municipal digital** (GeoJSON, codificação IBGE) | Representação cartográfica dos resultados |
+| Exercício | Universo | Excluídos | Municípios válidos | Grupo A | Grupo B | Silhueta | Calinski–Harabasz | Davies–Bouldin |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2023 | 853 | 2 | 851 | 666 | 185 | 0,110 | 57,599 | 3,093 |
+| 2024 | 853 | 7 | 846 | 684 | 162 | 0,102 | 59,084 | 2,842 |
+| 2025 | 853 | 4 | 849 | 690 | 159 | 0,154 | 74,384 | 2,644 |
 
-- Classificação funcional conforme a **Portaria n. 42/1999**, atualizada pela **Portaria SOF/ME n. 2.520/2022**.
-- Estágio da despesa: **liquidada** (art. 63 da Lei n. 4.320/1964) — despesa efetivamente incorrida, preferível à empenhada (que antecipa) e à paga (que depende do fluxo de caixa).
-- **Indicador central: despesa liquidada per capita por função** — expressa o esforço de gasto por habitante e torna comparáveis municípios de portes distintos.
-- Coleta realizada em **junho de 2026** no portal do Siconfi. Passo a passo para reprodução: [`data/raw/COMO_BAIXAR.md`](data/raw/COMO_BAIXAR.md).
+Os três cortes têm separação modesta pela silhueta; os agrupamentos são exploratórios, e não categorias administrativas definitivas. Dos municípios válidos, **840** são comuns aos três exercícios.
 
-## Metodologia
+A comparação individual com a referência histórica de 2024 encontrou correspondência de classificação e população para 846 municípios, com diferença de despesa total per capita inferior a R$ 0,000001. Em 2023 e 2025, persistiram pequenas diferenças em indicadores de Ward (incluindo Calinski–Harabasz e altura de fusão); a equivalência completa das hierarquias históricas não foi demonstrada.
 
-1. **Tratamento** — leitura padronizada dos CSVs (latin-1, `;`, decimal `,`), filtro dos municípios de MG, exclusão das linhas totalizadoras, separação função × subfunção e cálculo da despesa per capita.
-2. **Estatística descritiva** — média, mediana, desvio padrão, variância, coeficiente de variação e valores mínimo e máximo da despesa per capita, por função e exercício.
-3. **Análise de agrupamentos** (conduzida separadamente para cada exercício):
-   - padronização das variáveis em **escores z**;
-   - etapa hierárquica pelo **método de Ward** (distância euclidiana quadrática);
-   - quantidade de grupos identificada por **dendrograma**, **coeficientes de aglomeração** e **silhueta média** (Rousseeuw, 1987), considerando também a interpretabilidade dos grupos;
-   - refinamento pelo algoritmo **K-means**, inicializado nos centroides da solução de Ward;
-   - caracterização de cada grupo pelas despesas per capita médias das funções, em comparação com as médias do conjunto.
-4. **Análise complementar no nível subfuncional** — mesmo procedimento aplicado à matriz de subfunções, para verificar se revela padrões distintos dos funcionais.
-5. **Mapas** — representação cartográfica dos resultados sobre a malha municipal do IBGE.
+### Dendrogramas
 
-Execução em **Python** (pandas, NumPy, SciPy, scikit-learn), conforme definido no projeto. Os scripts em R do repositório são apoio complementar para tratamento e mapas.
+| 2023 | 2024 | 2025 |
+|---|---|---|
+| [![Ward 2023](acervo_2026-12-03/resultados/dendrograma_2023.png)](acervo_2026-12-03/resultados/dendrograma_2023.png) | [![Ward 2024](acervo_2026-12-03/resultados/dendrograma_2024.png)](acervo_2026-12-03/resultados/dendrograma_2024.png) | [![Ward 2025](acervo_2026-12-03/resultados/dendrograma_2025.png)](acervo_2026-12-03/resultados/dendrograma_2025.png) |
 
-## Estrutura do repositório
+### Mapas dos agrupamentos
 
-```
-tcc-gastos-publicos-mg/
-├── data/
-│   ├── raw/          # CSVs do FINBRA (não versionados — ver COMO_BAIXAR.md)
-│   └── processed/    # bases tratadas geradas pelos scripts
-├── python/
-│   ├── 01_tratamento_finbra.py   # limpeza, filtro MG, função × subfunção, per capita
-│   ├── 02_descritivas.py         # medidas descritivas e composição do gasto
-│   ├── 03_mapas.py               # mapas coropléticos (malha IBGE via geobr)
-│   └── 04_clusters.py            # Ward + K-means, diagnósticos de k e caracterização
-├── r/                            # apoio complementar (tratamento e mapas)
-├── outputs/
-│   ├── tabelas/  ├── graficos/  └── mapas/
-├── requirements.txt
-└── README.md
-```
+| 2023 | 2024 | 2025 |
+|---|---|---|
+| [![Grupos 2023](acervo_2026-12-03/resultados/mapa_grupo_2023.png)](acervo_2026-12-03/resultados/mapa_grupo_2023.png) | [![Grupos 2024](acervo_2026-12-03/resultados/mapa_grupo_2024.png)](acervo_2026-12-03/resultados/mapa_grupo_2024.png) | [![Grupos 2025](acervo_2026-12-03/resultados/mapa_grupo_2025.png)](acervo_2026-12-03/resultados/mapa_grupo_2025.png) |
+
+### Despesa total nominal por habitante
+
+| 2023 | 2024 | 2025 |
+|---|---|---|
+| [![Despesa 2023](acervo_2026-12-03/resultados/mapa_total_pc_2023.png)](acervo_2026-12-03/resultados/mapa_total_pc_2023.png) | [![Despesa 2024](acervo_2026-12-03/resultados/mapa_total_pc_2024.png)](acervo_2026-12-03/resultados/mapa_total_pc_2024.png) | [![Despesa 2025](acervo_2026-12-03/resultados/mapa_total_pc_2025.png)](acervo_2026-12-03/resultados/mapa_total_pc_2025.png) |
+
+As matrizes, classificações municipais, estatísticas, diagnósticos, árvores (NPY/SVG) e resultados complementares estão disponíveis no [acervo científico](acervo_2026-12-03/README.md).
+
+## Estado da pesquisa
+
+- [x] Fundamentação e delineamento do projeto de pesquisa.
+- [x] Coleta e reconstrução das bases fiscais e demográficas de 2023–2025.
+- [x] Tratamento, conciliação, exclusões e estatísticas descritivas.
+- [x] Ward anual (26 funções) e dendrogramas.
+- [x] Diagnósticos e sensibilidade (inclusive comparação com K-means).
+- [x] Análise complementar por subfunções e porte.
+- [x] Comparabilidade longitudinal e mapas.
+- [ ] Comprovação de identidade integral das matrizes e hierarquias históricas de 2023 e 2025 e demais verificações históricas indicadas no relatório científico.
+- [ ] Conclusão editorial e defesa (não verificadas neste acervo).
 
 ## Como reproduzir
 
-```bash
-pip install -r requirements.txt
-python python/01_tratamento_finbra.py   # requer os CSVs em data/raw/
-python python/02_descritivas.py
-python python/04_clusters.py
-python python/03_mapas.py
-```
+Consulte [as instruções da reconstrução](acervo_2026-12-03/README.md). Os arquivos em `python/`, `r/` e `data/raw/` são a estrutura inicial de julho de 2026, preservada como histórico. Para os resultados atuais, priorize o acervo de dezembro. A ferramenta genérica em `reproducibility/` pode ser reutilizada em novas análises, com critérios de exclusão informados pelo usuário; não substitui a execução histórica específica.
 
-## Resultados
+## Licensing and research note
 
-🚧 Em construção — dendrogramas, diagnósticos de silhueta, caracterização dos perfis e mapas serão publicados aqui conforme a análise avança.
+Code licensed under MIT; official source data retain their respective terms. This repository publishes the empirical research archive, not the full thesis, private dashboard or editorial records.
 
-<!-- Exemplos (descomentar quando as figuras forem geradas):
-![Dendrograma — método de Ward (2024)](outputs/graficos/dendrograma_2024.png)
-![Composição da despesa por função — MG 2024](outputs/graficos/composicao_funcao_2024.png)
-![Saúde: despesa liquidada per capita — municípios de MG, 2024](outputs/mapas/mapa_saude_per_capita_2024.png)
--->
-
-## Status
-
-- [x] Projeto de pesquisa (introdução, referencial teórico e metodologia)
-- [x] Coleta dos dados no Siconfi (jun/2026)
-- [ ] Tratamento e validação das bases (2023–2025)
-- [ ] Estatísticas descritivas por função e exercício
-- [ ] Análise de clusters (Ward + K-means) por exercício
-- [ ] Análise complementar no nível subfuncional
-- [ ] Mapas e caracterização dos perfis de alocação
-- [ ] Redação final e defesa
-
-## Licença
-
-Código sob licença MIT. Os dados utilizados são públicos, disponibilizados pelo Tesouro Nacional (Siconfi/FINBRA) e pelo IBGE.
+**English summary:** municipal public-finance analysis in Minas Gerais, Brazil, for 2023–2025 using FINBRA/Siconfi and IBGE data. The December 2026 archive includes municipal-level matrices, Ward clustering, audit and validation results, maps and reproducibility resources. The analysis uses nominal settled expenditure per capita. Historical equivalence for 2023 and 2025 remains unproven.

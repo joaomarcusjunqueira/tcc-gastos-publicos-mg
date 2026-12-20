@@ -1,0 +1,24 @@
+{
+  "universo_ibge": 853,
+  "municipios_finbra": 853,
+  "matriz_valida": 849,
+  "esperado_tcc": 849,
+  "ocorrencias": {
+    "3100609": {
+      "status": "exclusao_historica",
+      "linhas_liquidadas": 73
+    },
+    "3112406": {
+      "status": "exclusao_historica",
+      "linhas_liquidadas": 49
+    },
+    "3112901": {
+      "status": "exclusao_historica",
+      "linhas_liquidadas": 56
+    },
+    "3117405": {
+      "status": "exclusao_historica",
+      "linhas_liquidadas": 55
+    }
+  }
+}

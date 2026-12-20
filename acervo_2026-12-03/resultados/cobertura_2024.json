@@ -1,0 +1,36 @@
+{
+  "universo_ibge": 853,
+  "municipios_finbra": 853,
+  "matriz_valida": 846,
+  "esperado_tcc": 846,
+  "ocorrencias": {
+    "3112059": {
+      "status": "exclusao_historica",
+      "linhas_liquidadas": 58
+    },
+    "3119203": {
+      "status": "exclusao_historica",
+      "linhas_liquidadas": 48
+    },
+    "3126307": {
+      "status": "exclusao_historica",
+      "linhas_liquidadas": 43
+    },
+    "3135076": {
+      "status": "exclusao_historica",
+      "linhas_liquidadas": 48
+    },
+    "3157807": {
+      "status": "exclusao_historica",
+      "linhas_liquidadas": 59
+    },
+    "3158201": {
+      "status": "exclusao_historica",
+      "linhas_liquidadas": 56
+    },
+    "3164001": {
+      "status": "exclusao_historica",
+      "linhas_liquidadas": 55
+    }
+  }
+}

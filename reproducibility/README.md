@@ -14,7 +14,7 @@ of Lavras (UFLA), Brazil.
 - Exports cluster membership, validation metrics, a linkage matrix and a dendrogram.
 
 This is an updated public release of reusable analytical code, not the full thesis,
-private dashboard, institutional files, historical results or underlying datasets.
+private dashboard or institutional files. The preserved December 2026 empirical archive (data, results and validation) is available separately in [acervo_2026-12-03](../acervo_2026-12-03/README.md).
 
 ## Install
 
